@@ -35,7 +35,7 @@
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 16px;
+  scroll-padding-top: 76px;
 }
 @media (min-width: 640px) {
   html {
@@ -73,36 +73,104 @@ button {
   position: relative;
   overflow: hidden;
   color: #fff;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(56, 189, 248, 0.35) 0%, transparent 55%),
-    linear-gradient(155deg, #0b3b5c 0%, #0a5689 60%, #0277b5 100%);
-  padding: 22px 16px 88px;
+  /* = OlHeroBackdrop.gradient: brandDeep digelapkan → brandDeep → brandDeep↔brand 45% */
+  background: linear-gradient(135deg, #092e48 0%, #0b3b5c 55%, #075785 100%);
+  padding: 22px 16px 92px;
+  min-height: 250px;
+}
+@media (min-width: 640px) {
+  .hero {
+    min-height: 290px;
+    padding-top: 30px;
+  }
+}
+.hero-bg {
+  position: absolute;
+  inset: -40px 0 0 0; /* ruang untuk parallax */
+  will-change: transform;
+  pointer-events: none;
+}
+.hero-bg canvas {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  display: block;
 }
 .hero-in {
   position: relative;
   z-index: 1;
   max-width: 1120px;
   margin: 0 auto;
+  transform-origin: top left;
+  will-change: transform, opacity;
 }
-.hero-petal {
-  position: absolute;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  background: rgba(255, 255, 255, 0.07);
+.hero-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 60px;
+  opacity: 0;
   pointer-events: none;
+  color: #fff;
+  background: linear-gradient(135deg, #092e48 0%, #0b3b5c 55%, #075785 100%);
+  box-shadow: 0 6px 18px rgba(11, 31, 46, var(--bar-shadow, 0));
+  will-change: transform, opacity;
 }
-.hero-petal.a {
-  width: 260px;
-  height: 260px;
-  right: -90px;
-  top: -110px;
+.hero-bar-in {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.hero-petal.b {
-  width: 140px;
-  height: 140px;
-  right: 120px;
-  bottom: -70px;
-  background: rgba(56, 189, 248, 0.14);
+.hero-bar-in b {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  opacity: var(--bar-title, 0);
+  transform: translateY(calc((1 - var(--bar-title, 0)) * 8px));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-bar-in b::before {
+  content: "·";
+  margin-right: 14px;
+  color: #a9d8f2;
+}
+/* Logo asli (latar putih) di atas header gelap → lencana putih. */
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 18px;
+  padding: 8px 14px;
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.logo-badge img {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+@media (min-width: 640px) {
+  .logo-badge img {
+    width: 190px;
+  }
+}
+.logo-badge.small {
+  padding: 4px 6px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.logo-badge.small img {
+  width: 34px;
+}
+.bar-name {
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 .brand {
   display: inline-flex;
@@ -131,7 +199,12 @@ button {
 .hero-lead {
   margin: 0;
   color: #cde9f9;
-  max-width: 560px;
+  max-width: 520px;
+}
+@media (max-width: 639px) {
+  .hero-lead {
+    max-width: 78%;
+  }
 }
 .hero-chips {
   display: flex;
@@ -190,7 +263,7 @@ button {
   .aside {
     display: block;
     position: sticky;
-    top: 16px;
+    top: 76px; /* di bawah bar ringkas */
   }
   .bottom-bar,
   .only-mobile {
