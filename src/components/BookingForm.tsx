@@ -263,6 +263,7 @@ export function BookingForm() {
         router.push(`/bayar/${r.invoice.id}?t=${encodeURIComponent(r.token)}${r.pay_error ? "&gagal=1" : ""}`);
         return;
       }
+      setBusy(false);
       setDone({ start: r.booking.start, service: product?.name ?? "" });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
@@ -279,6 +280,9 @@ export function BookingForm() {
   }
 
   const resetAll = () => {
+    setBusy(false);
+    setFormErr(null);
+    setErrors({});
     setDone(null);
     setF(empty);
     setStart("");
