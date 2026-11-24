@@ -12,9 +12,12 @@ const allowed = [
   /^slots$/,
   /^availability$/,
   /^payment-channels$/,
+  /^uploads$/,
   /^invoices\/[0-9a-f-]{36}$/,
   /^invoices\/[0-9a-f-]{36}\/pay$/,
 ];
+
+const MAX_UPLOAD = 8 << 20;
 
 async function forward(req: NextRequest, ctx: RouteContext<"/api/form/[[...path]]">) {
   const { path = [] } = await ctx.params;
@@ -24,8 +27,15 @@ async function forward(req: NextRequest, ctx: RouteContext<"/api/form/[[...path]
   const url = new URL(`${API_URL}/v1/public/booking-form${sub ? `/${sub}` : ""}`);
   req.nextUrl.searchParams.forEach((v, k) => url.searchParams.set(k, v));
   const headers = forwardHeaders(req);
-  let body: string | undefined;
-  if (req.method === "POST") {
+  let body: string | ArrayBuffer | undefined;
+  if (req.method === "POST" && sub === "uploads") {
+    // File rontgen: diteruskan apa adanya (dienkripsi di backend sebelum disimpan).
+    const len = Number(req.headers.get("content-length") ?? 0);
+    if (len > MAX_UPLOAD) return errorResponse(413, "too_large", "Ukuran file maksimal 8 MB.");
+    body = await req.arrayBuffer();
+    if (body.byteLength > MAX_UPLOAD) return errorResponse(413, "too_large", "Ukuran file maksimal 8 MB.");
+    headers["Content-Type"] = req.headers.get("content-type") ?? "application/octet-stream";
+  } else if (req.method === "POST") {
     body = await req.text();
     headers["Content-Type"] = "application/json";
   }

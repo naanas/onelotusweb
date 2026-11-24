@@ -1120,3 +1120,224 @@ select.inp {
     transition: none !important;
   }
 }
+
+/* =========================================================== jam per bagian hari */
+.tgroups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tgroup {
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1.5px var(--ln);
+  background: #fff;
+  overflow: hidden;
+  transition: box-shadow 0.15s;
+}
+.tgroup.open {
+  box-shadow: inset 0 0 0 1.5px #bcd3e4;
+}
+.tgroup-head {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+.tgroup-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--wrs);
+  color: var(--wr);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.tgroup:nth-child(2) .tgroup-ic {
+  background: #fff7d6;
+  color: #a16207;
+}
+.tgroup:nth-child(3) .tgroup-ic {
+  background: var(--brs);
+  color: var(--brd);
+}
+.tgroup-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tgroup-text small {
+  color: var(--mu);
+  font-size: 0.84rem;
+}
+.tgroup-caret {
+  flex: none;
+  color: var(--mu);
+  transition: transform 0.2s;
+}
+.tgroup.open .tgroup-caret {
+  transform: rotate(180deg);
+}
+.tgroup-body {
+  padding: 2px 14px 14px;
+  animation: tg-in 0.18s ease-out;
+}
+@keyframes tg-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* =========================================================== unggah rontgen */
+.xray {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.xray-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.xray-add {
+  min-height: 64px;
+  border: 1.5px dashed #b8cddd;
+  border-radius: 16px;
+  background: #f8fbfd;
+  color: var(--brd);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  text-align: left;
+}
+.xray-add:hover {
+  background: var(--brs);
+  border-color: var(--br);
+}
+.xray-add svg {
+  flex: none;
+  color: var(--br);
+}
+.xray-add span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.xray-add small {
+  color: var(--mu);
+  font-size: 0.8rem;
+}
+@media (min-width: 900px) {
+  .xray-add.cam {
+    display: none; /* kamera langsung hanya berguna di HP */
+  }
+  .xray-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.xray-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.xray-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--ln);
+}
+.xray-item.error {
+  box-shadow: inset 0 0 0 1.5px #f3b8bb;
+  background: #fffafa;
+}
+.xray-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sf2);
+  color: var(--cr);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.xray-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.2);
+}
+.xray-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.xray-meta b {
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xray-meta .err {
+  font-size: 0.82rem;
+}
+.ok-text {
+  color: var(--ok);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sf2);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--br);
+  border-radius: 999px;
+  transition: width 0.2s;
+}
+.xray-x {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--sf2);
+  color: var(--mu);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.xray-note {
+  margin: 0;
+}

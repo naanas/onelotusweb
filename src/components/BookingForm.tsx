@@ -19,6 +19,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, type Branch, type Channel, type FormInfo, type Product, type Slot } from "@/lib/api";
 import { dateLong, dayKey, rupiah, time } from "@/lib/format";
 import { Calendar } from "./Calendar";
+import { TimeGroups } from "./TimeGroups";
+import { XrayUpload, type XrayFile } from "./XrayUpload";
 import { ChannelList } from "./ChannelList";
 
 /** Isian data diri & keluhan = Google Form lama (Laravel `saveForm`). */
@@ -72,6 +74,7 @@ const order = [
   "height_cm",
   "weight_kg",
   "complaint",
+  "files",
   "branch_id",
   "service_id",
   "start",
@@ -120,6 +123,7 @@ export function BookingForm() {
   const [pickedStart, setStart] = useState("");
   const [channel, setChannel] = useState<Channel | null>(null);
   const [consent, setConsent] = useState(false);
+  const [xrays, setXrays] = useState<XrayFile[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [formErr, setFormErr] = useState<string | null>(null);
@@ -208,6 +212,7 @@ export function BookingForm() {
     if (!day) e.start = "Pilih tanggal terapi.";
     else if (!start) e.start = "Pilih jam terapi.";
     if (payOnline && !channel) e.method = "Pilih metode pembayaran.";
+    if (xrays.some((x) => x.status === "processing" || x.status === "uploading")) e.files = "Tunggu sampai file rontgen selesai diunggah.";
     if (!consent) e.consent = "Centang persetujuan untuk melanjutkan.";
     return e;
   }
@@ -241,6 +246,7 @@ export function BookingForm() {
         cause: f.cause.trim(),
         since: f.since.trim(),
         xray: f.xray,
+        files: f.xray === "ada" ? xrays.filter((x) => x.status === "done" && x.token).map((x) => x.token) : [],
         note: f.note.trim(),
         branch_id: branchId,
         service_id: serviceId,
@@ -278,6 +284,7 @@ export function BookingForm() {
     setStart("");
     setDay("");
     setConsent(false);
+    setXrays([]);
     setSlotGen((g) => g + 1);
   };
 
@@ -612,6 +619,22 @@ export function BookingForm() {
             </div>
           </div>
 
+          {f.xray === "ada" && (
+            <div className="fld" id="f-files">
+              <span className="lbl">
+                Foto / scan hasil rontgen <span className="muted" style={{ fontWeight: 500 }}>(opsional)</span>
+              </span>
+              <XrayUpload
+                files={xrays}
+                onChange={(fn) => {
+                  setXrays(fn);
+                  drop("files");
+                }}
+              />
+              {err("files")}
+            </div>
+          )}
+
           <div className="fld">
             <label className="lbl" htmlFor="note">
               Catatan untuk klinik
@@ -735,24 +758,15 @@ export function BookingForm() {
                       ) : slots.filter((x) => x.available).length === 0 ? (
                         <p className="muted">Jam di tanggal ini baru saja penuh. Pilih tanggal lain.</p>
                       ) : (
-                        <div className="slots" role="group" aria-label="Pilih jam">
-                          {slots
-                            .filter((x) => x.available)
-                            .map((x) => (
-                              <button
-                                key={x.start}
-                                type="button"
-                                className="slot mono"
-                                aria-pressed={start === x.start}
-                                onClick={() => {
-                                  setStart(x.start);
-                                  drop("start");
-                                }}
-                              >
-                                {time(x.start)}
-                              </button>
-                            ))}
-                        </div>
+                        <TimeGroups
+                          key={day}
+                          slots={slots}
+                          value={start}
+                          onChange={(v) => {
+                            setStart(v);
+                            drop("start");
+                          }}
+                        />
                       )}
                     </>
                   )}
