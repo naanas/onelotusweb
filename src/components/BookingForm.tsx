@@ -246,7 +246,7 @@ export function BookingForm() {
         cause: f.cause.trim(),
         since: f.since.trim(),
         xray: f.xray,
-        files: f.xray === "ada" ? xrays.filter((x) => x.status === "done" && x.token).map((x) => x.token) : [],
+        files: f.xray !== "tidak" ? xrays.filter((x) => x.status === "done" && x.token).map((x) => x.token) : [],
         note: f.note.trim(),
         branch_id: branchId,
         service_id: serviceId,
@@ -619,7 +619,7 @@ export function BookingForm() {
             </div>
           </div>
 
-          {f.xray === "ada" && (
+          {f.xray !== "tidak" && (
             <div className="fld" id="f-files">
               <span className="lbl">
                 Foto / scan hasil rontgen <span className="muted" style={{ fontWeight: 500 }}>(opsional)</span>
@@ -629,6 +629,8 @@ export function BookingForm() {
                 onChange={(fn) => {
                   setXrays(fn);
                   drop("files");
+                  // Mengunggah rontgen = sudah pernah rontgen.
+                  if (f.xray !== "ada") set("xray", "ada");
                 }}
               />
               {err("files")}
