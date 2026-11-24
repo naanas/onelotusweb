@@ -6,11 +6,13 @@ import dynamic from "next/dynamic";
 export const ClientForm = dynamic(() => import("./BookingForm").then((m) => m.BookingForm), {
   ssr: false,
   loading: () => (
-    <section className="card first" aria-busy="true">
-      <div className="skel" style={{ height: 22, width: "70%", marginBottom: 12 }} />
-      <div className="skel" style={{ height: 56, marginBottom: 12 }} />
-      <div className="skel" style={{ height: 56, marginBottom: 12 }} />
-      <div className="skel" style={{ height: 56 }} />
-    </section>
+    <div className="layout" aria-busy="true">
+      <section className="card">
+        <div className="skel" style={{ height: 46, width: "55%", marginBottom: 20 }} />
+        <div className="skel" style={{ height: 54, marginBottom: 14 }} />
+        <div className="skel" style={{ height: 54, marginBottom: 14 }} />
+        <div className="skel" style={{ height: 54 }} />
+      </section>
+    </div>
   ),
 });

@@ -1,3 +1,4 @@
+import { Hero } from "@/components/Hero";
 import { PaymentView } from "@/components/PaymentView";
 
 export const metadata = { title: "Pembayaran · One Lotus", robots: { index: false } };
@@ -13,16 +14,8 @@ export default async function BayarPage({
   const { t = "", gagal } = await searchParams;
   return (
     <>
-      <header className="hero">
-        <div className="hero-in">
-          <span className="logo">
-            <i aria-hidden="true" /> One Lotus
-          </span>
-          <h1>Pembayaran</h1>
-          <p>Selesaikan pembayaran agar jadwal terapi Anda tetap terkunci.</p>
-        </div>
-      </header>
-      <main className="wrap lift">
+      <Hero title="Pembayaran" lead="Selesaikan pembayaran agar jadwal terapi Anda tetap terkunci." />
+      <main className="wrap narrow">
         <PaymentView id={id} token={t} payFailed={gagal === "1"} />
       </main>
     </>

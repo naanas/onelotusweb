@@ -3,6 +3,7 @@
 export type Branch = { id: string; name: string; address: string };
 export type Product = { id: string; name: string; category?: string | null; duration_min: number; price: number };
 export type Slot = { start: string; end: string; available: boolean };
+export type DayAvailability = { date: string; available: number };
 export type FormInfo = { payment_enabled: boolean; branches: Branch[]; policy_version: string };
 
 export type Channel = {
@@ -85,6 +86,10 @@ export const api = {
   products: (branchId: string) => call<Product[]>(`/products${q({ branch_id: branchId })}`),
   slots: (branchId: string, serviceId: string, date: string) =>
     call<Slot[]>(`/slots${q({ branch_id: branchId, service_id: serviceId, date })}`),
+  availability: (branchId: string, serviceId: string, from: string, to: string) =>
+    call<{ days: DayAvailability[]; max_days_ahead: number }>(
+      `/availability${q({ branch_id: branchId, service_id: serviceId, from, to })}`,
+    ),
   channels: (amount: number) => call<Channel[]>(`/payment-channels${q({ amount: String(amount) })}`),
   submit: (body: Record<string, unknown>) => call<SubmitResult>("", post(body)),
   invoice: (id: string, token: string) =>

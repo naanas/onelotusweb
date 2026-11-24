@@ -10,6 +10,7 @@ const allowed = [
   /^$/,
   /^products$/,
   /^slots$/,
+  /^availability$/,
   /^payment-channels$/,
   /^invoices\/[0-9a-f-]{36}$/,
   /^invoices\/[0-9a-f-]{36}\/pay$/,
